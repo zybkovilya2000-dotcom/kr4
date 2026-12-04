@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог нижнего белья Aura: бюстгальтеры, трусы, комплекты и домашняя одежда. Подберите идеальную посадку и комфортные материалы.">
+  <title>Каталог нижнего белья – Магазин "Aura"</title>
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Подключение скриптов. defer гарантирует, что DOM загрузится до выполнения JS -->
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <div class="site-header">
+      <a class="site-logo" href="index.html">Aura Lingerie</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="index.html#advantages">Преимущества</a></li>
+          <li><a href="index.html#popular">Бестселлеры</a></li>
+          <li><a href="index.html#contacts">Обратная связь</a></li>
+          
+          <!-- Ссылка на корзину со счётчиком -->
+          <li><a href="cart.html" class="cart-link">Корзина (<span id="cart-count" data-cart-count>0</span>)</a></li>
+          
+          <!-- Кнопка переключения темы -->
+          <li><button type="button" id="theme-toggle" class="theme-btn" aria-label="Переключить тему">🌓 Тема</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span>Каталог нижнего белья</span>
+    </nav>
+
+    <section class="catalog-layout">
+
+      <!-- Левый блок: Фильтры и поиск -->
+      <aside class="catalog-filters">
+        <h2>Подбор по параметрам</h2>
+
+        <form class="filters-form" id="filters-form" onsubmit="return false;">
+          
+          <fieldset>
+            <legend>Поиск</legend>
+            <input type="search" id="search-input" placeholder="Например, кружевной бюстгальтер..." style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text);">
+          </fieldset>
+
+          <fieldset>
+            <legend>Категория</legend>
+            <select id="category-select" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text);">
+              <option value="all">Все товары</option>
+              <option value="bra">Бюстгальтеры</option>
+              <option value="panties">Трусы</option>
+              <option value="sets">Комплекты</option>
+              <option value="homewear">Домашняя одежда</option>
+              <option value="sport">Спортивное белье</option>
+            </select>
+          </fieldset>
+
+          <fieldset>
+            <legend>Сортировка</legend>
+            <select id="sort-select" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text);">
+              <option value="default">По популярности</option>
+              <option value="price-asc">Цена: сначала недорогие</option>
+              <option value="price-desc">Цена: сначала премиум</option>
+              <option value="title-asc">Название: А-Я</option>
+            </select>
+          </fieldset>
+          
+        </form>
+
+        <p style="font-size: 0.9rem; color: var(--color-muted); margin-top: 16px;">
+          Не знаете свой размер? Загляните в <a href="index.html#popular">гайд по подбору размера</a> или напишите нам — поможем.
+        </p>
+      </aside>
+
+      <!-- Правый блок: Список товаров -->
+      <section class="catalog-products">
+        <h2>Коллекция белья</h2>
+        
+        <!-- Счётчик найденных товаров -->
+        <p id="products-count" style="color: var(--color-muted); margin-bottom: 16px;">Подбираем для вас лучшее...</p>
+        
+        <!-- Сюда JS будет вставлять карточки товаров -->
+        <div class="products-grid" id="products-grid"></div>
+        
+        <!-- Блок "Ничего не найдено" (скрыт по умолчанию) -->
+        <div id="empty-state" style="display: none; text-align: center; padding: 40px; border: 1px dashed var(--color-border); border-radius: 8px; margin-top: 20px;">
+          <p>К сожалению, по вашему запросу ничего не найдено. Попробуйте изменить фильтры или посмотреть все модели.</p>
+          <button type="button" class="button" id="reset-filters-btn" style="margin-top: 16px;">Сбросить фильтры</button>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- Модальное окно для оформления заказа -->
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+      <h2 id="order-dialog-title">Оформление заказа</h2>
+
+      <form class="order-form" id="order-form" action="#" method="post" novalidate>
+        <input id="selected-product" name="selected-product" type="hidden">
+
+        <div class="form-field">
+          <label for="order-name">Имя</label>
+          <input id="order-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="order-email">E-mail</label>
+          <input id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+        </div>
+
+        <div class="form-field">
+          <label for="order-phone">Телефон</label>
+          <input id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}$" required>
+          <small>Формат: +7 (900) 000-00-00</small>
+        </div>
+
+        <div class="form-field">
+          <label for="order-date">Дата связи</label>
+          <input id="order-date" name="date" type="date">
+        </div>
+
+        <div class="form-field">
+          <label for="order-topic">Тема заявки</label>
+          <select id="order-topic" name="topic" required>
+            <option value="">Выберите тему</option>
+            <option value="size">Помощь с выбором размера</option>
+            <option value="delivery">Вопрос по доставке</option>
+            <option value="wholesale">Оптовый заказ</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="order-comment">Комментарий</label>
+          <textarea id="order-comment" name="comment" rows="4" placeholder="Например, какой размер вам нужен или какой товар интересует"></textarea>
+        </div>
+
+        <div class="form-field form-field--checkbox">
+          <label>
+            <input id="order-agreement" name="agreement" type="checkbox" required>
+            Я согласен на обработку данных
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="close-order-dialog">Закрыть</button>
+          <button type="submit">Отправить заявку</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="success-message" id="success-message" hidden>
+      Спасибо! Ваша заявка отправлена — мы свяжемся с вами в ближайшее время.
+    </p>
+
+  </main>
+
+  <footer id="contacts">
+    <p>&copy; 2026 Магазин нижнего белья "Aura". Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина – Магазин нижнего белья "Aura"</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/cart-page.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <div class="site-header">
+      <a class="site-logo" href="index.html">Aura Lingerie</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="cart.html" class="cart-link">Корзина (<span id="cart-count" data-cart-count>0</span>)</a></li>
+          <li><button type="button" id="theme-toggle" class="theme-btn" aria-label="Переключить тему">🌓 Тема</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span>Корзина</span>
+    </nav>
+
+    <section class="section">
+      <h1>Ваша корзина</h1>
+      
+      <div id="cart-items-container" style="margin-bottom: 24px;"></div>
+
+      <div id="cart-summary" class="cart-summary" style="display: none; border-top: 1px solid var(--color-border); padding-top: 16px;">
+        <p>Товаров: <span id="cart-total-qty">0</span> шт.</p>
+        <p>Сумма: <span id="cart-subtotal">0</span> руб.</p>
+        
+        <div class="promo-block" style="margin: 16px 0;">
+          <label for="promo-input">Промокод:</label>
+          <input type="text" id="promo-input" placeholder="Введите LACE" style="padding: 8px; border-radius: 4px; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text);">
+          <button type="button" id="apply-promo" class="button" style="height: 38px; max-width: 120px; margin-left: 8px;">Применить</button>
+          <p id="promo-message" style="color: var(--color-danger); font-size: 14px; margin-top: 8px;"></p>
+        </div>
+
+        <p style="font-size: 1.2rem; font-weight: bold;">
+          Итого: <span id="cart-final-total">0</span> руб.
+          <span id="cart-discount-label" style="color: var(--color-success); font-size: 0.9rem; display: none;">(скидка 10%)</span>
+        </p>
+
+        <button type="button" class="button" id="checkout-btn" style="margin-top: 16px;">Оформить заказ</button>
+        <button type="button" class="button" id="clear-cart-btn" style="margin-top: 16px; background: var(--color-danger);">Очистить корзину</button>
+      </div>
+
+      <div id="cart-empty" style="display: none; text-align: center; padding: 40px; border: 1px dashed var(--color-border); border-radius: 8px;">
+        <p>В вашей корзине пока пусто. Самое время выбрать что-то особенное!</p>
+        <a class="button" href="catalog.html" style="margin-top: 16px;">Перейти в каталог</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <p>&copy; 2026 Магазин нижнего белья "Aura". Все права защищены.</p>
+    <p>Дисциплина: фронтенд и бэкенд разработка</p>
+  </footer>
+
+</body>
+</html>

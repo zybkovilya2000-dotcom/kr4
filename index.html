@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин нижнего белья "Aura" – Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="site-header">
+            <a class="site-logo" href="index.html">Aura Lingerie</a>
+
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="index.html#advantages">Преимущества</a></li>
+                    <li><a href="index.html#popular">Бестселлеры</a></li>
+                    <li><a href="index.html#contacts">Обратная связь</a></li>
+                    <li><a href="cart.html" class="cart-link">Корзина (<span id="cart-count" data-cart-count>0</span>)</a></li>
+                    <li><button type="button" id="theme-toggle" class="theme-btn" aria-label="Переключить тему">🌓 Тема</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="hero">
+            <picture class="hero__picture">
+                <source media="(max-width: 600px)" srcset="./images/hero-mobile.png">
+                <source media="(max-width: 1024px)" srcset="./images/hero-tablet.png">
+                <img class="hero__image" src="./images/f5e6c181b5b46f4a874e3e5c8960d829.png" alt="" loading="eager" fetchpriority="high">
+            </picture>
+
+            <div class="hero__content">
+                <h1>Магазин нижнего белья "Aura"</h1>
+                <p>
+                    Добро пожаловать в мир комфорта и элегантности. Мы подобрали для вас
+                    коллекции базового белья, кружевные комплекты и уютную домашнюю одежду.
+                    Каждая деталь создана для того, чтобы вы чувствовали себя уверенно
+                    и свободно.
+                </p>
+                <a class="button" href="#popular">Смотреть коллекцию</a>
+            </div>
+        </section>
+
+        <section class="section" id="advantages">
+            <h2>Почему выбирают нас</h2>
+            <ul class="advantages-list">
+                <li>только сертифицированные гипоаллергенные материалы;</li>
+                <li>продуманная посадка для любых типов фигур;</li>
+                <li>профессиональные консультанты по подбору размера;</li>
+                <li>быстрая доставка и примерка перед покупкой.</li>
+            </ul>
+        </section>
+
+        <section class="section" id="popular">
+            <h2>Бестселлеры</h2>
+
+            <div class="products-grid">
+                <article class="product-card">
+                    <img class="photo" alt="Кружевной бюстгальтер" src="./images/street.png">
+                    <h3>Кружевной бюстгальтер</h3>
+                    <p>Нежный комплект с цветочным кружевом — для особых моментов.</p>
+                    <p>Цена: 3500 руб.</p>
+                    <button class="button product-card__button" type="button" data-product="Кружевной бюстгальтер">
+                        Заказать
+                    </button>
+                </article>
+
+                <article class="product-card">
+                    <img class="photo" alt="Базовый хлопковый комплект" src="./images/tape.png">
+                    <h3>Базовый хлопковый комплект</h3>
+                    <p>Идеален для повседневной носки. Дышащий хлопок и мягкие резинки.</p>
+                    <p>Цена: 1900 руб.</p>
+                    <button class="button product-card__button" type="button" data-product="Базовый хлопковый комплект">
+                        Заказать
+                    </button>
+                </article>
+
+                <article class="product-card">
+                    <img class="photo" alt="Шелковая ночная сорочка" src="./images/ice-cream.png">
+                    <h3>Шелковая ночная сорочка</h3>
+                    <p>Гладкий натуральный шелк для комфортного сна и отдыха.</p>
+                    <p>Цена: 4200 руб.</p>
+                    <button class="button product-card__button" type="button" data-product="Шелковая ночная сорочка">
+                        Заказать
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <aside class="aside-info">
+            <h2>Как выбрать идеальный размер</h2>
+            <p>
+                Правильно подобранный размер — залог комфорта. Измерьте обхват груди
+                и под грудью, не задерживая дыхание. Если сомневаетесь между двумя
+                размерами, выбирайте тот, что больше — он обеспечит лучшую посадку.
+                Наши консультанты всегда помогут вам определиться.
+            </p>
+        </aside>
+
+        <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+            <h2 id="order-dialog-title">Оформление заказа</h2>
+
+            <form class="order-form" id="order-form" action="#" method="post" novalidate>
+                <input id="selected-product" name="selected-product" type="hidden">
+
+                <div class="form-field">
+                    <label for="order-name">Имя</label>
+                    <input id="order-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="order-email">E-mail</label>
+                    <input id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="order-phone">Телефон</label>
+                    <input id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}$" required>
+                    <small>Формат: +7 (900) 000-00-00</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="order-date">Дата связи</label>
+                    <input id="order-date" name="date" type="date">
+                </div>
+
+                <div class="form-field">
+                    <label for="order-topic">Тема заявки</label>
+                    <select id="order-topic" name="topic" required>
+                        <option value="">Выберите тему</option>
+                        <option value="size">Помощь с выбором размера</option>
+                        <option value="delivery">Вопрос по доставке</option>
+                        <option value="wholesale">Оптовый заказ</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="order-comment">Комментарий</label>
+                    <textarea id="order-comment" name="comment" rows="4" placeholder="Например, какой размер вам нужен или какой товар интересует"></textarea>
+                </div>
+
+                <div class="form-field form-field--checkbox">
+                    <label>
+                        <input id="order-agreement" name="agreement" type="checkbox" required>
+                        Я согласен на обработку данных
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="close-order-dialog">Закрыть</button>
+                    <button type="submit">Отправить</button>
+                </div>
+            </form>
+        </dialog>
+
+        <p class="success-message" id="success-message" hidden>
+            Спасибо! Ваша заявка отправлена — мы свяжемся с вами в ближайшее время.
+        </p>
+    </main>
+
+    <footer id="contacts">
+        <p>&copy; 2026 Магазин нижнего белья "Aura". Все права защищены.</p>
+        <p>Дисциплина: фронтенд и бэкенд разработка</p>
+    </footer>
+</body>
+</html>
